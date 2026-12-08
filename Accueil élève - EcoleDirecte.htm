@@ -1,0 +1,1250 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062b59">
+  <title>ÉCOLEDIRECTE EXPRESS</title>
+
+  <style>
+    :root {
+      --navy: #062b59;
+      --navy-dark: #031e43;
+      --blue: #1769aa;
+      --red: #d7193f;
+      --light-blue: #eaf2ff;
+      --background: #f3f6fc;
+      --text: #102b4e;
+      --muted: #64748b;
+      --border: #d9e2f0;
+      --white: #ffffff;
+      --shadow: 0 3px 12px rgba(6, 43, 89, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app-header {
+      height: 165px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 22px 4.5%;
+      color: white;
+      background:
+        linear-gradient(90deg, #052653 0%, #073566 34%, rgba(5, 38, 83, .55) 62%, rgba(5, 38, 83, .12) 100%),
+        linear-gradient(135deg, #164c83, #071f45);
+    }
+
+    .brand {
+      position: relative;
+      z-index: 2;
+      max-width: 470px;
+    }
+
+    .brand-name {
+      font-size: clamp(25px, 4vw, 43px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      background: var(--red);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-style: italic;
+    }
+
+    .brand-slogan {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .train-art {
+      position: absolute;
+      right: 7%;
+      bottom: 5px;
+      width: 52%;
+      height: 145px;
+      opacity: .96;
+      pointer-events: none;
+    }
+
+    .profile {
+      position: absolute;
+      z-index: 3;
+      top: 18px;
+      right: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(3, 30, 67, .92);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 30px;
+      padding: 10px 18px;
+      font-weight: bold;
+    }
+
+    .profile-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 165px);
+    }
+
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #062e61, #041f45);
+      color: white;
+      padding: 15px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 12px;
+      margin-bottom: 5px;
+      color: white;
+      background: transparent;
+      border: 0;
+      border-radius: 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .nav-button:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .nav-button.active {
+      background: linear-gradient(110deg, #ed334e, #c91539);
+      box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    }
+
+    .nav-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-icon svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-label {
+      flex: 1;
+    }
+
+    .counter {
+      background: #e21d42;
+      color: white;
+      border-radius: 50%;
+      min-width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .sncf-mark {
+      margin-top: auto;
+      padding: 28px 10px 12px;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .sncf-logo {
+      display: inline-block;
+      background: linear-gradient(130deg, #e6007e, #6e197d);
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 900;
+      transform: skew(-8deg);
+    }
+
+    main {
+      min-width: 0;
+      flex: 1;
+      padding: 25px 22px 20px;
+    }
+
+    .welcome {
+      min-height: 100px;
+      border-radius: 17px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 25px;
+      color: white;
+      background:
+        linear-gradient(105deg, #062b59 0%, #0c427b 58%, #eaf2ff 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .welcome-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .speedometer {
+      width: 82px;
+      height: 70px;
+      flex-shrink: 0;
+    }
+
+    .welcome h1 {
+      font-size: 30px;
+      margin: 0 0 5px;
+    }
+
+    .welcome p {
+      font-size: 17px;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .date-time {
+      color: var(--navy);
+      text-align: center;
+      font-weight: bold;
+      min-width: 190px;
+    }
+
+    .date-time .date {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .date-time .time {
+      font-size: 32px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+      margin-bottom: 20px;
+    }
+
+    .dashboard-card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      color: white;
+      background: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+      min-height: 53px;
+    }
+
+    .card-heading.red {
+      background: linear-gradient(100deg, #df1c40, #ba1032);
+    }
+
+    .card-heading-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-heading svg {
+      width: 27px;
+      height: 27px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .card-content {
+      min-height: 103px;
+      padding: 13px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .big-number {
+      font-size: 39px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .big-number.red-text {
+      color: #c7193b;
+    }
+
+    .card-caption {
+      font-weight: 700;
+      margin-top: 3px;
+      font-size: 14px;
+    }
+
+    .card-illustration {
+      width: 58px;
+      height: 58px;
+      color: #2166a9;
+      flex-shrink: 0;
+    }
+
+    .card-illustration svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .positive {
+      color: #128458;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .card-footer {
+      background: #eaf0fc;
+      border-top: 1px solid #dfe7f5;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 17px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 17px;
+      background: var(--navy);
+      color: white;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .panel-heading svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2;
+    }
+
+    .news-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 14px;
+      min-height: 150px;
+    }
+
+    .school-building {
+      width: 33%;
+      min-width: 115px;
+      height: 115px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #dce8f4, #a9c5df);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .school-building svg {
+      width: 90%;
+      height: 90%;
+    }
+
+    .news-description {
+      border-left: 3px solid var(--red);
+      padding-left: 12px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .news-description h3 {
+      color: var(--blue);
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+
+    .news-description p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .primary-button {
+      margin-top: 9px;
+      border: 0;
+      background: var(--navy);
+      color: white;
+      padding: 10px 17px;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-button:hover {
+      background: var(--blue);
+    }
+
+    .traffic-content {
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .traffic-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.4;
+    }
+
+    .traffic-line:last-child {
+      border-bottom: 0;
+    }
+
+    .traffic-tag {
+      background: #d51c3e;
+      color: white;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .info-symbol {
+      width: 23px;
+      height: 23px;
+      background: #1769aa;
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .bottom-banner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      overflow: hidden;
+      border-radius: 14px;
+      color: white;
+      padding: 15px 25px;
+      background: linear-gradient(100deg, #062b59 0%, #0b427d 75%, #d7193f 75%);
+      box-shadow: var(--shadow);
+    }
+
+    .bottom-slogan {
+      font-size: 24px;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .bottom-brand {
+      text-align: right;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-title {
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 27px;
+    }
+
+    .page-box {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .page-box h2 {
+      margin-top: 0;
+      color: var(--navy);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      color: var(--navy);
+      background: #edf3fc;
+    }
+
+    .grade {
+      color: #128458;
+      font-weight: 800;
+    }
+
+    .homework-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .homework-item:last-child {
+      border-bottom: 0;
+    }
+
+    .homework-item strong {
+      color: var(--navy);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      background: #fff1d6;
+      color: #8a5700;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+      padding: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-time {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .message-item {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .message-item strong {
+      color: var(--navy);
+    }
+
+    .notice {
+      background: #fff8e9;
+      border: 1px solid #f1dba7;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 13px;
+      color: #74500b;
+      margin-bottom: 17px;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .train-art {
+        width: 48%;
+        right: 2%;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-header {
+        height: 125px;
+        padding: 18px;
+      }
+
+      .brand-name {
+        font-size: 25px;
+      }
+
+      .brand-slogan {
+        font-size: 13px;
+        text-align: left;
+      }
+
+      .train-art {
+        opacity: .25;
+        width: 75%;
+      }
+
+      .profile {
+        top: 12px;
+        right: 12px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+        width: 100%;
+        padding: 10px;
+      }
+
+      .sidebar.open {
+        display: flex;
+      }
+
+      .sncf-mark {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      main {
+        padding: 15px 12px;
+      }
+
+      .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+      }
+
+      .welcome h1 {
+        font-size: 23px;
+      }
+
+      .welcome p {
+        font-size: 14px;
+      }
+
+      .speedometer {
+        width: 58px;
+      }
+
+      .date-time {
+        text-align: left;
+        padding-left: 3px;
+      }
+
+      .date-time .time {
+        font-size: 25px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        background: linear-gradient(120deg, #062b59, #0b427d);
+      }
+
+      .bottom-slogan {
+        font-size: 19px;
+      }
+
+      .bottom-brand {
+        text-align: left;
+      }
+
+      .news-content {
+        flex-wrap: wrap;
+      }
+
+      .school-building {
+        width: 100%;
+      }
+
+      .data-table {
+        font-size: 13px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 9px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-name">
+        ÉCOLEDIRECTE <span>EXPRESS</span>
+      </div>
+      <div class="brand-slogan">
+        Prenons le train de votre réussite !
+      </div>
+    </div>
+
+    <svg class="train-art" viewBox="0 0 760 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="trainBody" x1="0" x2="1">
+          <stop offset="0" stop-color="#f4f7fc"/>
+          <stop offset=".7" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#d8e2ee"/>
+        </linearGradient>
+      </defs>
+      <path d="M5 145 L730 145" stroke="#b7c8dd" stroke-width="3"/>
+      <path d="M30 154 L700 154 M80 145 L60 165 M180 145 L160 165 M280 145 L260 165 M380 145 L360 165 M480 145 L460 165 M580 145 L560 165" stroke="#829bb7" stroke-width="2"/>
+      <path d="M75 132 L170 91 L590 83 Q675 82 735 119 Q750 129 735 137 L670 145 L105 145 Z" fill="url(#trainBody)" stroke="#d7e3ef" stroke-width="2"/>
+      <path d="M170 91 L580 83 Q655 83 713 113 L657 118 L166 118 Z" fill="#092b58"/>
+      <path d="M90 128 L165 118 L650 118 L720 121 L735 132 L665 139 L108 139 Z" fill="#f7f9fc"/>
+      <path d="M545 84 Q650 78 735 119 L664 119 L580 105 Z" fill="#e21a45"/>
+      <path d="M90 132 L650 132" stroke="#d7193f" stroke-width="5"/>
+      <path d="M175 92 L210 92 L210 115 L160 115 Z M220 91 L265 90 L265 115 L220 115 Z M275 90 L320 89 L320 115 L275 115 Z M330 89 L375 88 L375 115 L330 115 Z M385 88 L430 87 L430 115 L385 115 Z M440 87 L485 86 L485 115 L440 115 Z M495 86 L540 85 L540 115 L495 115 Z" fill="#a9c8e3"/>
+      <path d="M610 88 Q690 89 735 119 Q747 128 735 135 L680 135 L620 116 Z" fill="#f9fbff"/>
+      <path d="M681 104 Q718 109 735 125 L696 124 Z" fill="#a9c8e3"/>
+      <circle cx="185" cy="142" r="7" fill="#263e5a"/>
+      <circle cx="625" cy="142" r="7" fill="#263e5a"/>
+    </svg>
+
+    <div class="profile">
+      <span class="profile-icon">N</span>
+      <span>Nolhan</span>
+      <span>⌄</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-button active" data-page="accueil">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3z"/><path d="M9 21v-7h6v7"/></svg>
+        </span>
+        <span class="nav-label">Accueil</span>
+      </button>
+
+      <button class="nav-button" data-page="notes">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V2h4v18z"/></svg>
+        </span>
+        <span class="nav-label">Mes notes</span>
+      </button>
+
+      <button class="nav-button" data-page="emploi">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 14h2M12 14h2M7 17h2"/></svg>
+        </span>
+        <span class="nav-label">Emploi du temps</span>
+      </button>
+
+      <button class="nav-button" data-page="devoirs">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9M8 6h8"/></svg>
+        </span>
+        <span class="nav-label">Mes devoirs</span>
+        <span class="counter">3</span>
+      </button>
+
+      <button class="nav-button" data-page="absences">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg>
+        </span>
+        <span class="nav-label">Mes absences</span>
+      </button>
+
+      <button class="nav-button" data-page="messages">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+        </span>
+        <span class="nav-label">Messagerie</span>
+        <span class="counter">1</span>
+      </button>
+
+      <button class="nav-button" data-page="vie">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h14v12M3 9h18L12 3zM9 13v4M15 13v4"/></svg>
+        </span>
+        <span class="nav-label">Vie scolaire</span>
+      </button>
+
+      <button class="nav-button" data-page="documents">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z"/><path d="M3 7V5h7l2 2"/></svg>
+        </span>
+        <span class="nav-label">Mes documents</span>
+      </button>
+
+      <button class="nav-button" data-page="preferences">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg>
+        </span>
+        <span class="nav-label">Préférences</span>
+      </button>
+
+      <div class="sncf-mark">
+        <div class="sncf-logo">SNCF</div>
+        <p>Voyageurs du savoir</p>
+      </div>
+    </aside>
+
+    <main>
+      <button class="mobile-menu" id="mobileMenu">☰ Menu</button>
+
+      <section class="page-view active" id="page-accueil">
+
+        <div class="welcome">
+          <div class="welcome-left">
+            <svg class="speedometer" viewBox="0 0 100 80" aria-hidden="true">
+              <path d="M10 65 A40 40 0 0 1 90 65" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <path d="M50 65 L77 30" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="50" cy="65" r="6" fill="white"/>
+              <path d="M15 55l-5-3M25 35l-5-5M50 25V17M75 35l5-5M85 55l5-3" stroke="white" stroke-width="3"/>
+            </svg>
+            <div>
+              <h1>Bonjour Nolhan !</h1>
+              <p>Bienvenue à bord d'ÉcoleDirecte Express.</p>
+            </div>
+          </div>
+
+          <div class="date-time">
+            <div class="date" id="currentDate">Lundi 8 Décembre 2026</div>
+            <div class="time" id="currentTime">16:17</div>
+          </div>
+        </div>
+
+        <div class="cards">
+
+          <article class="dashboard-card">
+            <div class="card-heading">
+              <div class="card-heading-left">
+                <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 12v5c4 3 8 3 12 0v-5M22 9v7"/></svg>
+                Mes notes
+              </div>
+              <span>›</span>
+            </div>
+            <div class="card-content">
+              <div>
+                <div class="big-number">15,5<small style="font-size:23px"> / 20</small></div>
+                <div class="positive">▲ +0,5</div>
+              </div>
+              <div class="card-illustration">
+                <svg viewBox="0 0 60 60"><path d="M5 53V38h10v15zM22 53V25h10v28zM39 53V10h10v43z"/></svg>
+              </div>
+            </div>
+            <div class="card-footer">Dernières notes disponibles</div>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-heading red">
+              <div class="card-heading-left">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M7 12l2 2 5-5M7 18h10"/></svg>
+                Mes devoirs
+              </div>
+              <span>›</span>
+            </div>
+            <div class="card-content">
+              <div>
+                <div class="big-number red-text">3</div>
+                <div class="card-caption">À faire</div>
+              </div>
+              <div class="card-illustration">
+                <svg viewBox="0 0 60 60"><rect x="12" y="9" width="36" height="45" rx="5"/><path d="M22 9V5h16v8H22zM20 25l5 5 12-12M20 41l5 5 12-12"/></svg>
+              </div>
+            </div>
+            <div class="card-footer">Voir mes devoirs →</div>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-heading">
+              <div class="card-heading-left">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg>
+                Mon emploi du temps
+              </div>
+              <span>›</span>
+            </div>
+            <div class="card-content">
+              <div>
+                <div style="font-weight:800;font-size:16px">Prochain cours :</div>
+                <div style="font-size:19px;font-weight:800;margin-top:5px">Jeudi 11 Décembre</div>
+                <div class="card-caption">à 08h00</div>
+              </div>
+              <div class="card-illustration">
+                <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="23"/><path d="M30 15v16l12 7"/></svg>
+              </div>
+            </div>
+            <div class="card-footer">Voir mon planning →</div>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-heading red">
+              <div class="card-heading-left">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                Ma messagerie
+              </div>
+              <span>›</span>
+            </div>
+            <div class="card-content">
+              <div>
+                <div class="big-number red-text">1</div>
+                <div class="card-caption">nouveau message</div>
+              </div>
+              <div class="card-illustration">
+                <svg viewBox="0 0 60 60"><rect x="5" y="12" width="50" height="36" rx="5"/><path d="m7 15 23 19 23-19"/><circle cx="50" cy="10" r="8" fill="#d7193f" stroke="white"/><path d="M50 6v5" stroke="white"/></svg>
+              </div>
+            </div>
+            <div class="card-footer">Accéder à ma messagerie →</div>
+          </article>
+
+        </div>
+
+        <div class="lower-grid">
+
+          <section class="panel">
+            <div class="panel-heading">
+              <svg viewBox="0 0 24 24"><path d="M3 10v4h4l11 6V4L7 10zM7 14l2 7h4l-3-6M21 8v8"/></svg>
+              Informations de l'établissement
+            </div>
+            <div class="news-content">
+              <div class="school-building">
+                <svg viewBox="0 0 140 120" aria-hidden="true">
+                  <rect x="12" y="30" width="116" height="78" fill="#e6edf5" stroke="#718ba7" stroke-width="2"/>
+                  <path d="M7 31 70 8l63 23z" fill="#55718e"/>
+                  <rect x="22" y="43" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="51" y="43" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="80" y="43" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="108" y="43" width="12" height="20" fill="#8bb4d7"/>
+                  <rect x="22" y="73" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="51" y="73" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="80" y="73" width="18" height="20" fill="#8bb4d7"/>
+                  <rect x="108" y="73" width="12" height="20" fill="#8bb4d7"/>
+                  <rect x="60" y="85" width="20" height="23" fill="#536f8c"/>
+                  <path d="M5 108h130" stroke="#527b43" stroke-width="5"/>
+                </svg>
+              </div>
+              <div class="news-description">
+                <h3>Portes ouvertes – Samedi 13 Décembre</h3>
+                <p>Venez découvrir notre établissement, nos formations et rencontrer l'équipe pédagogique !</p>
+                <button class="primary-button" onclick="showPage('vie')">En savoir plus →</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M6 17v3M18 17v3M3 12h18M7 8h2M15 8h2"/></svg>
+              Circulation / Actualités
+            </div>
+            <div class="traffic-content">
+              <div class="traffic-line">
+                <span class="traffic-tag">Info trafic</span>
+                <strong>Aucune perturbation majeure sur le réseau scolaire.</strong>
+              </div>
+              <div class="traffic-line">
+                <span class="info-symbol">i</span>
+                <strong>Bonne semaine à tous les élèves !<br>L'équipe ÉcoleDirecte</strong>
+              </div>
+              <div style="text-align:right;padding-top:12px">
+                <button class="primary-button" onclick="showPage('vie')">Voir toutes les actualités →</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <footer class="bottom-banner">
+          <div class="bottom-slogan">Ensemble, vers la réussite !</div>
+          <div class="bottom-brand">
+            ÉCOLEDIRECTE EXPRESS<br>
+            <span style="font-size:13px;font-weight:500">Toujours plus proche de vous</span>
+          </div>
+        </footer>
+
+      </section>
+
+      <section class="page-view" id="page-notes">
+        <h1 class="page-title">Mes notes</h1>
+        <div class="notice">Maquette de démonstration : ces notes ne proviennent pas du compte officiel.</div>
+        <div class="page-box">
+          <h2>Mon bilan scolaire</h2>
+          <div class="big-number">15,5 / 20</div>
+          <p>Moyenne générale fictive</p>
+        </div>
+        <div class="page-box">
+          <h2>Dernières notes disponibles</h2>
+          <table class="data-table">
+            <thead><tr><th>Matière</th><th>Évaluation</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Français</td><td>Compréhension écrite</td><td class="grade">16 / 20</td></tr>
+              <tr><td>Gestion</td><td>Étude de cas</td><td class="grade">15 / 20</td></tr>
+              <tr><td>Transport</td><td>Organisation logistique</td><td class="grade">17 / 20</td></tr>
+              <tr><td>Mathématiques</td><td>Calculs</td><td class="grade">14 / 20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-devoirs">
+        <h1 class="page-title">Mes devoirs</h1>
+        <div class="notice">Exemples fictifs de devoirs à réaliser.</div>
+        <div class="page-box">
+          <h2>Travail à faire</h2>
+          <div class="homework-item">
+            <strong>Français – Préparer une rédaction</strong>
+            <p>Terminer le travail commencé en classe.</p>
+            <span class="status">À faire</span>
+          </div>
+          <div class="homework-item">
+            <strong>Transport – Réviser le vocabulaire</strong>
+            <p>Apprendre les définitions du chapitre.</p>
+            <span class="status">À faire</span>
+          </div>
+          <div class="homework-item">
+            <strong>Espagnol – Préparer l'oral</strong>
+            <p>Préparer sa présentation.</p>
+            <span class="status">À faire</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-emploi">
+        <h1 class="page-title">Mon emploi du temps</h1>
+        <div class="notice">Planning de démonstration, à remplacer par les horaires réels autorisés.</div>
+        <div class="page-box">
+          <h2>Prochains cours</h2>
+          <div class="schedule-row"><div class="schedule-time">08h00 – 09h00</div><div><strong>Français</strong><br>Salle 204</div></div>
+          <div class="schedule-row"><div class="schedule-time">09h00 – 10h00</div><div><strong>Gestion</strong><br>Salle 105</div></div>
+          <div class="schedule-row"><div class="schedule-time">10h15 – 11h15</div><div><strong>Transport et logistique</strong><br>Salle spécialisée</div></div>
+          <div class="schedule-row"><div class="schedule-time">13h30 – 14h30</div><div><strong>Mathématiques</strong><br>Salle 203</div></div>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-messages">
+        <h1 class="page-title">Ma messagerie</h1>
+        <div class="notice">Messages fictifs : aucune connexion à la messagerie officielle.</div>
+        <div class="page-box">
+          <h2>Boîte de réception</h2>
+          <div class="message-item">
+            <strong>Vie scolaire</strong>
+            <p>Information concernant la semaine prochaine.</p>
+            <small>Message de démonstration</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-absences">
+        <h1 class="page-title">Mes absences</h1>
+        <div class="notice">Les informations affichées ci-dessous sont uniquement des exemples.</div>
+        <div class="page-box">
+          <h2>Suivi de présence</h2>
+          <p>Aucune absence enregistrée dans cette maquette.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-vie">
+        <h1 class="page-title">Vie scolaire</h1>
+        <div class="page-box">
+          <h2>Informations de l'établissement</h2>
+          <div class="homework-item">
+            <strong>Portes ouvertes – Samedi 13 Décembre</strong>
+            <p>Venez découvrir les formations et rencontrer l'équipe pédagogique.</p>
+          </div>
+          <div class="homework-item">
+            <strong>Information aux élèves</strong>
+            <p>Bonne semaine à tous les élèves !</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-documents">
+        <h1 class="page-title">Mes documents</h1>
+        <div class="page-box">
+          <h2>Espace documentaire</h2>
+          <p>Les documents scolaires pourront être présentés ici si une connexion autorisée est mise en place.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-preferences">
+        <h1 class="page-title">Préférences</h1>
+        <div class="page-box">
+          <h2>Mon espace personnel</h2>
+          <p>Nom du profil : Nolhan</p>
+          <p>Interface : ÉcoleDirecte Express</p>
+          <p>Thème : Bleu nuit et rouge</p>
+          <p>Version : Concept étudiant</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav-button");
+    const pages = document.querySelectorAll(".page-view");
+    const sidebar = document.getElementById("sidebar");
+
+    function showPage(pageName) {
+      pages.forEach(page => {
+        page.classList.toggle("active", page.id === "page-" + pageName);
+      });
+
+      navButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.page === pageName);
+      });
+
+      sidebar.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
+    });
+
+    document.getElementById("mobileMenu").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    function updateClock() {
+      const now = new Date();
+
+      const dateText = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+
+      const timeText = new Intl.DateTimeFormat("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(now);
+
+      document.getElementById("currentDate").textContent =
+        dateText.charAt(0).toUpperCase() + dateText.slice(1);
+
+      document.getElementById("currentTime").textContent = timeText;
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+
+</body>
+</html>
